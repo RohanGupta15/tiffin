@@ -275,7 +275,7 @@ const renderLists = (lists) =>
 							editing
 								? h('span', { class: 'list__grip', 'aria-hidden': 'true' }, icon('grip-vertical', 14, 1.75))
 								: h('span', { class: 'list__index' }, String(j + 1).padStart(2, '0')),
-							h('span', { class: 'list__name' }, item.name),
+							h('span', { class: 'list__name', title: item.name }, item.name),
 							editing && h('span', { class: 'list__edit', 'aria-hidden': 'true' }, icon('pencil', 14, 1.75))
 						);
 						sortable(a, list.links, j);

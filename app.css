@@ -725,7 +725,10 @@ kbd {
 	font-size: 16px;
 	letter-spacing: -0.01em;
 	flex-grow: 1;
-	transition: transform var(--dur-move) var(--ease);
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
 }
 
 .list__item {
@@ -756,11 +759,6 @@ kbd {
 .list__item:active {
 	transform: scale(0.99);
 	transition: transform var(--dur-press);
-}
-
-.list__item:focus-visible .list__name,
-.list__item:hover .list__name {
-	transform: translateX(3px);
 }
 
 .list__item:focus-visible .list__index,
@@ -997,11 +995,6 @@ button.list__head:focus-visible .list__pencil {
 
 .is-editing .list__item {
 	cursor: pointer;
-}
-
-.is-editing .list__item:hover .list__name,
-.is-editing .list__item:focus-visible .list__name {
-	transform: none;
 }
 
 .list__item:hover .list__edit,
