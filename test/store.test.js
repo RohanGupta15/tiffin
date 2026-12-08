@@ -52,6 +52,15 @@ test('first-run import: top sites become tiles, bookmark folders become lists, d
 	assert.deepEqual(r.lists.map((l) => l.title), ['Bookmarks', 'Dev']);
 	assert.equal(r.lists[1].links[0].name, 'MDN Web Docs');
 
+	// Long bookmark titles stay whole; long top-site titles still fall back to the domain.
+	const long = importedLinks(
+		[{ url: 'https://whatcanidoforfedora.org/', title: 'What Can I Do For Fedora Today' }],
+		{ children: [{ url: 'https://communityblog.fedoraproject.org/', title: 'Fedora Community Blog' }] },
+		defaults
+	);
+	assert.equal(long.tiles[0].name, 'Whatcanidoforfedora');
+	assert.equal(long.lists[0].links[0].name, 'Fedora Community Blog');
+
 	const none = importedLinks([], undefined, defaults);
 	assert.deepEqual(none.tiles.map((t) => t.name), ['GitHub', 'Mail', 'X']);
 	assert.deepEqual(none.lists.map((l) => l.title), ['Read', 'Watch']);

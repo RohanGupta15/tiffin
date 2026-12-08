@@ -47,10 +47,10 @@ const defaultLinks = () => {
 	});
 };
 
-// 'GitHub · Change is constant' → 'GitHub'; long or empty titles fall back to the domain ('github.com' → 'Github').
-const siteName = (title, link) => {
+// 'GitHub · Change is constant' → 'GitHub'; titles over max or empty fall back to the domain ('github.com' → 'Github').
+const siteName = (title, link, max = 20) => {
 	const short = String(title || '').split(/\s[-|·—–:]\s/)[0].trim();
-	if (short && short.length <= 20) return short;
+	if (short && short.length <= max) return short;
 	const host = new URL(link).hostname.replace(/^www\./, '').split('.')[0];
 	return host.charAt(0).toUpperCase() + host.slice(1);
 };
@@ -72,8 +72,9 @@ const importedLinks = (topSites, bar, defaults) => {
 	const want = defaults.tiles.length;
 
 	const nodes = (bar && bar.children) || [];
+	// Bookmark titles are the names people see on their toolbar, so keep them whole; the list truncates on screen.
 	const asLinks = (list) =>
-		list.filter((n) => n.url && normalizeUrl(n.url)).slice(0, 8).map((n) => ({ name: siteName(n.title, n.url), link: n.url }));
+		list.filter((n) => n.url && normalizeUrl(n.url)).slice(0, 8).map((n) => ({ name: siteName(n.title, n.url, Infinity), link: n.url }));
 	const lists = nodes
 		.filter((n) => !n.url && n.children)
 		.map((f) => ({ title: String(f.title || '').trim() || 'Bookmarks', icon: 'folder', links: asLinks(f.children) }));
